@@ -26,9 +26,9 @@ from googleapiclient.discovery import build
 ####### Permissions and Authentication
 #####################################################################################################
 
-GPT_API_KEY_PROJECT= "OPENAI_API_KEY"
-ANTHROPIC_API_KEY = "ANTHROPIC_API_KEY"
-PERPLEXITY_API_KEY = "PERPLEXITY_API_KEY"
+GPT_API_KEY_PROJECT = os.environ["OPENAI_API_KEY"]
+ANTHROPIC_API_KEY = os.environ["ANTHROPIC_API_KEY"]
+PERPLEXITY_API_KEY = os.environ["PERPLEXITY_API_KEY"]
 
 # Define the scope
 scope = [
@@ -37,7 +37,7 @@ scope = [
 ]
 
 # Path to your credentials JSON file
-creds_path = '/Users/gordontin/Documents/googlesheetcredentials.json'
+creds_path = os.environ["GOOGLE_APPLICATION_CREDENTIALS"]
 
 # Load Google Docs credentials with scope
 creds = Credentials.from_service_account_file(creds_path, scopes=scope)
